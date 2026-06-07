@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="glass card">
+    <h2>Manage Candidates</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex: 1; min-width: 300px;">
+            <h3>Add New Candidate</h3>
+            <form method="POST" style="margin-top: 1rem;">
+                <div class="form-group">
+                    <label for="position_id">Position</label>
+                    <select id="position_id" name="position_id" required style="background: rgba(0, 0, 0, 0.5); color: white; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 0.75rem 1rem;">
+                        <option value="" disabled selected>Select a position...</option>
+                        {% for pos in positions %}
+                            <option value="{{ pos.id }}">{{ pos.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name">Candidate Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="bio">Short Bio / Manifest</label>
+                    <textarea id="bio" name="bio" rows="3"></textarea>
+                </div>
+                <button type="submit">Add Candidate</button>
+            </form>
+        </div>
+        
+        <div style="flex: 2; min-width: 300px;">
+            <h3>Current Candidates</h3>
+            <div style="margin-top: 1rem; overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Name</th>
+                            <th>Bio</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cand in candidates %}
+                        <tr>
+                            <td><span style="background: rgba(139, 92, 246, 0.2); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.8rem; color: #c4b5fd;">{{ cand.position_title }}</span></td>
+                            <td style="font-weight: 600;">{{ cand.name }}</td>
+                            <td style="font-size: 0.9rem; color: #cbd5e1;">{{ cand.bio }}</td>
+                            <td>
+                                <a href="{{ url_for('delete_candidate', id=cand.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Deleting candidate will also remove their votes. Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #94a3b8;">No candidates found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

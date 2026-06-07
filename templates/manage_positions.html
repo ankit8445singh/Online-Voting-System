@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="glass card">
+    <h2>Manage Positions</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex: 1; min-width: 300px;">
+            <h3>Add New Position</h3>
+            <form method="POST" style="margin-top: 1rem;">
+                <div class="form-group">
+                    <label for="title">Position Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. President" required>
+                </div>
+                <button type="submit">Create Position</button>
+            </form>
+        </div>
+        
+        <div style="flex: 2; min-width: 300px;">
+            <h3>Current Positions</h3>
+            <div style="margin-top: 1rem; overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pos in positions %}
+                        <tr>
+                            <td>{{ pos.id }}</td>
+                            <td>{{ pos.title }}</td>
+                            <td>
+                                <a href="{{ url_for('delete_position', id=pos.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('WARNING: Deleting this position will also delete all associated candidates and votes. Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #94a3b8;">No positions found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

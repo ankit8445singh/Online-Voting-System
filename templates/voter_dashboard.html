@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="glass card">
+    <h2>Voter Dashboard</h2>
+    <p>Welcome, {{ session.get('name') }}! Cast your vote for the candidates below.</p>
+
+    <div style="margin-top: 2rem;">
+        {% for pos in positions %}
+        <div class="glass card" style="margin-bottom: 2rem; background: rgba(30, 41, 59, 0.4);">
+            <h3 style="margin-bottom: 1rem; color: var(--primary);">{{ pos.title }}</h3>
+
+            {% if pos.id in voted_positions %}
+            <div class="alert alert-success" style="display: inline-block;">
+                ✅ You have already voted for this position.
+            </div>
+            {% else %}
+            <form method="POST" action="{{ url_for('vote') }}">
+                <input type="hidden" name="position_id" value="{{ pos.id }}">
+
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    {% for cand in candidates[pos.id] %}
+                    <label style="display: block; cursor: pointer; height: 100%;">
+                        <div class="glass"
+                            style="padding: 1rem; text-align: center; border: 1px solid rgba(139, 92, 246, 0.2); transition: all 0.3s; height: 100%;">
+                            <input type="radio" name="candidate_id" value="{{ cand.id }}" required
+                                style="margin-bottom: 1rem;">
+                            <h4 style="color: white; margin-bottom: 0.5rem;">{{ cand.name }}</h4>
+                            <p style="font-size: 0.875rem; color: #94a3b8;">{{ cand.bio }}</p>
+                        </div>
+                    </label>
+                    {% else %}
+                    <p style="color: #94a3b8;">No candidates available for this position yet.</p>
+                    {% endfor %}
+                </div>
+
+                {% if candidates[pos.id] %}
+                <button type="submit">Cast Vote</button>
+                {% endif %}
+            </form>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>No voting positions are currently available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="glass card">
+    <h2>Poll Results</h2>
+    <p style="color: #94a3b8; margin-bottom: 2rem;">Real-time election results.</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+        {% for pos_title, pos_results in results.items() %}
+            <div class="glass card" style="background: rgba(30, 41, 59, 0.4); padding: 1.5rem;">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem;">{{ pos_title }}</h3>
+                
+                {% if pos_results %}
+                    {% set max_votes = pos_results[0].vote_count %}
+                    
+                    {% for result in pos_results %}
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <strong>{{ result.name }}</strong>
+                                <span style="color: #94a3b8;">{{ result.vote_count }} votes</span>
+                            </div>
+                            <div style="width: 100%; background: rgba(0,0,0,0.3); border-radius: 4px; height: 12px; overflow: hidden;">
+                                {% set width = (result.vote_count / max_votes * 100) if max_votes > 0 else 0 %}
+                                <div style="width: {{ width }}%; background: linear-gradient(90deg, var(--primary), var(--secondary)); height: 100%; border-radius: 4px; transition: width 1s ease-in-out;"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #94a3b8;">No candidates in this position.</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>No positions available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

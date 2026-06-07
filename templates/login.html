@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="glass card" style="max-width: 400px; margin: 4rem auto;">
+    <h2 style="text-align: center;">Welcome Back</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" style="width: 100%;">Login to Vote</button>
+    </form>
+    <p style="text-align: center; margin-top: 1.5rem; color: #94a3b8;">
+        Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary);">Register</a>
+    </p>
+</div>
+{% endblock %}
